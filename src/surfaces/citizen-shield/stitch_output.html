@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ShieldGuard | Secure Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#213b46",
+                    "on-tertiary-container": "#8aa5b2",
+                    "surface-container-high": "#e9e8e5",
+                    "on-surface": "#1a1c1a",
+                    "on-secondary-fixed-variant": "#004786",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#021f29",
+                    "surface-dim": "#dbdad7",
+                    "primary-fixed": "#eddcff",
+                    "inverse-surface": "#2f312f",
+                    "surface-container-low": "#f4f3f1",
+                    "secondary": "#005faf",
+                    "outline": "#7c7483",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#d4e3ff",
+                    "primary-container": "#4a148c",
+                    "secondary-fixed-dim": "#a5c8ff",
+                    "on-background": "#1a1c1a",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#faf9f6",
+                    "surface": "#faf9f6",
+                    "on-tertiary-fixed-variant": "#304a55",
+                    "background": "#faf9f6",
+                    "surface-variant": "#e3e2e0",
+                    "inverse-primary": "#d7baff",
+                    "tertiary-fixed": "#cbe7f5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#54a0fe",
+                    "on-primary-fixed-variant": "#5a2a9c",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#4a4452",
+                    "tertiary": "#092530",
+                    "on-secondary-fixed": "#001c3a",
+                    "on-primary-fixed": "#280056",
+                    "inverse-on-surface": "#f2f1ee",
+                    "tertiary-fixed-dim": "#afcbd8",
+                    "on-secondary-container": "#003567",
+                    "primary-fixed-dim": "#d7baff",
+                    "surface-container-highest": "#e3e2e0",
+                    "outline-variant": "#cdc3d4",
+                    "surface-container": "#efeeeb",
+                    "primary": "#310065",
+                    "on-primary-container": "#b889ff",
+                    "surface-tint": "#7345b6",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "120px",
+                    "xs": "4px",
+                    "lg": "40px",
+                    "margin-mobile": "20px",
+                    "md": "24px",
+                    "base": "8px",
+                    "xl": "64px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        body {
+            background-color: #faf9f6; /* Custom warm off-white for institution trust */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-bubble-ai {
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-bubble-user {
+            border-bottom-right-radius: 4px;
+        }
+
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle depth for the verdict cards mentioned in guidelines */
+        .verdict-card {
+            border-left: 4px solid;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">ShieldGuard</h1>
+</div>
+<button class="bg-error text-on-error px-4 py-2 rounded-full font-label-md flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+            EMERGENCY HELP
+        </button>
+</header>
+<!-- Main Chat Canvas -->
+<main class="flex-1 mt-16 mb-20 overflow-y-auto px-margin-mobile pt-lg pb-base scroll-hide space-y-md">
+<!-- System Date Label -->
+<div class="flex justify-center">
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-label-sm">Today</span>
+</div>
+<!-- AI Assistant Welcome Message -->
+<div class="flex flex-col items-start max-w-[85%] animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="bg-primary text-on-primary p-4 rounded-full chat-bubble-ai shadow-sm">
+<p class="font-body-md">I am ShieldGuard, your protection assistant. Share suspicious links, messages, or calls here for analysis.</p>
+</div>
+<span class="mt-1 ml-2 text-label-sm text-on-surface-variant">ShieldGuard Assistant • Just now</span>
+</div>
+<!-- System Protection Status Indicator (Design System Component) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center gap-md verdict-card border-l-secondary-container">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e3e2e0" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#54a0fe" stroke-dasharray="125.6" stroke-dashoffset="30" stroke-width="4"></circle>
+</svg>
+<span class="material-symbols-outlined text-secondary text-[24px]">shield_with_heart</span>
+</div>
+<div>
+<h3 class="font-label-md text-on-surface">System Protection Active</h3>
+<p class="text-label-sm text-on-surface-variant">Monitoring real-time threats in background</p>
+</div>
+</div>
+<!-- Example Interaction: Suspicious Link -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto">
+<div class="bg-secondary-container text-on-secondary-container p-4 rounded-full chat-bubble-user">
+<p class="font-body-md">I just got this weird text: "Your account is locked. Verify here: secure-bank-login.net/update"</p>
+</div>
+<span class="mt-1 mr-2 text-label-sm text-on-surface-variant">You • 2m ago</span>
+</div>
+<!-- Verdict Card Response -->
+<div class="flex flex-col items-start max-w-[90%]">
+<div class="bg-surface-container p-4 rounded-xl verdict-card border-l-error space-y-sm">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined font-bold">warning</span>
+<span class="font-label-md">DANGER DETECTED</span>
+</div>
+<p class="font-body-md text-on-surface">The link you shared is a known <strong>Phishing Attempt</strong>. It mimics a banking portal to steal credentials. Do not click or provide any info.</p>
+<div class="flex gap-2">
+<button class="bg-error text-on-error px-4 py-2 rounded-full font-label-md flex-1">Block Sender</button>
+<button class="border border-outline text-on-surface px-4 py-2 rounded-full font-label-md flex-1">Report Scam</button>
+</div>
+</div>
+<span class="mt-1 ml-2 text-label-sm text-on-surface-variant">ShieldGuard Assistant • 1m ago</span>
+</div>
+<!-- More AI context -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="bg-primary text-on-primary p-4 rounded-full chat-bubble-ai">
+<p class="font-body-md">Would you like me to scan your recent messages for similar threats?</p>
+</div>
+</div>
+</main>
+<!-- Input Area (Sticky Bottom Bar) -->
+<div class="fixed bottom-0 w-full bg-surface border-t border-outline-variant p-gutter pb-safe z-50">
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant">
+<button aria-label="Attach" class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[24px]">add_circle</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-on-surface-variant py-2" placeholder="Paste message or type here..." type="text"/>
+<button aria-label="Send" class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center active:scale-90 transition-transform shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden opacity-30">
+
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.querySelector('input');
+            const sendBtn = document.querySelector('button[aria-label="Send"]');
+            const chatContainer = document.querySelector('main');
+
+            // Simple auto-scroll to bottom
+            const scrollToBottom = () => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            };
+            scrollToBottom();
+
+            sendBtn.addEventListener('click', () => {
+                if (input.value.trim() !== "") {
+                    // Create User Bubble
+                    const userMsg = document.createElement('div');
+                    userMsg.className = "flex flex-col items-end max-w-[85%] ml-auto animate-in fade-in slide-in-from-right-4 duration-300";
+                    userMsg.innerHTML = `
+                        <div class="bg-secondary-container text-on-secondary-container p-4 rounded-full chat-bubble-user">
+                            <p class="font-body-md">${input.value}</p>
+                        </div>
+                        <span class="mt-1 mr-2 text-label-sm text-on-surface-variant">You • Just now</span>
+                    `;
+                    chatContainer.appendChild(userMsg);
+                    
+                    const text = input.value;
+                    input.value = "";
+                    scrollToBottom();
+
+                    // Simulate AI response delay
+                    setTimeout(() => {
+                        const aiMsg = document.createElement('div');
+                        aiMsg.className = "flex flex-col items-start max-w-[85%] animate-in fade-in slide-in-from-left-4 duration-300";
+                        aiMsg.innerHTML = `
+                            <div class="bg-primary text-on-primary p-4 rounded-full chat-bubble-ai shadow-sm">
+                                <p class="font-body-md">Analyzing your request regarding "${text.substring(0, 15)}..." Please hold for a secure scan.</p>
+                            </div>
+                            <span class="mt-1 ml-2 text-label-sm text-on-surface-variant">ShieldGuard Assistant • Thinking...</span>
+                        `;
+                        chatContainer.appendChild(aiMsg);
+                        scrollToBottom();
+                    }, 800);
+                }
+            });
+
+            // Enter key support
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendBtn.click();
+            });
+        });
+    </script>
+</body></html>

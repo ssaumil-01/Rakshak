@@ -1,0 +1,482 @@
+[
+  {
+    "id": "GEO-001",
+    "lat": 19.086938883208227,
+    "lng": 72.88954511794952,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-03T18:16:26.412775Z"
+  },
+  {
+    "id": "GEO-002",
+    "lat": 12.949599906421447,
+    "lng": 77.57633772781543,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-12T22:52:23.412782Z"
+  },
+  {
+    "id": "GEO-003",
+    "lat": 28.610573266648007,
+    "lng": 77.20198055112151,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-30T23:26:25.412786Z"
+  },
+  {
+    "id": "GEO-004",
+    "lat": 19.061908718728976,
+    "lng": 72.86647188134128,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-11T05:53:48.412790Z"
+  },
+  {
+    "id": "GEO-005",
+    "lat": 12.958164062004967,
+    "lng": 77.59515687322892,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-12T23:20:47.412793Z"
+  },
+  {
+    "id": "GEO-006",
+    "lat": 28.62557312690083,
+    "lng": 77.19751886953334,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-18T06:55:25.412796Z"
+  },
+  {
+    "id": "GEO-007",
+    "lat": 19.07739631757417,
+    "lng": 72.88874075000129,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-02T09:33:40.412799Z"
+  },
+  {
+    "id": "GEO-008",
+    "lat": 12.951936678425795,
+    "lng": 77.601904989911,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-20T16:42:54.412803Z"
+  },
+  {
+    "id": "GEO-009",
+    "lat": 28.598059398667697,
+    "lng": 77.1910248039417,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-17T16:49:08.412807Z"
+  },
+  {
+    "id": "GEO-010",
+    "lat": 19.056795676734843,
+    "lng": 72.89027273468075,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-24T10:49:41.412810Z"
+  },
+  {
+    "id": "GEO-011",
+    "lat": 12.956100818655964,
+    "lng": 77.5929906896129,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-01T14:38:13.412814Z"
+  },
+  {
+    "id": "GEO-012",
+    "lat": 28.620396232585527,
+    "lng": 77.18512485124528,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-16T02:17:51.412817Z"
+  },
+  {
+    "id": "GEO-013",
+    "lat": 19.08817736674675,
+    "lng": 72.87448925025068,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-28T14:21:59.412821Z"
+  },
+  {
+    "id": "GEO-014",
+    "lat": 12.973321203393814,
+    "lng": 77.60856422342195,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-16T17:44:40.412824Z"
+  },
+  {
+    "id": "GEO-015",
+    "lat": 28.62124494383323,
+    "lng": 77.19208786393894,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-09T12:45:27.412828Z"
+  },
+  {
+    "id": "GEO-016",
+    "lat": 19.067632925549514,
+    "lng": 72.88621817619062,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-02T10:36:08.412831Z"
+  },
+  {
+    "id": "GEO-017",
+    "lat": 12.978412974551937,
+    "lng": 77.57123078322999,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-29T12:34:38.412835Z"
+  },
+  {
+    "id": "GEO-018",
+    "lat": 28.61988322465026,
+    "lng": 77.19047094795009,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-04T20:07:09.412839Z"
+  },
+  {
+    "id": "GEO-019",
+    "lat": 19.092076002398123,
+    "lng": 72.8591122069793,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-13T02:04:20.412843Z"
+  },
+  {
+    "id": "GEO-020",
+    "lat": 12.96756041781252,
+    "lng": 77.59148530159308,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-18T13:02:57.412847Z"
+  },
+  {
+    "id": "GEO-021",
+    "lat": 28.627815975176276,
+    "lng": 77.22248870329886,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-27T03:57:16.412850Z"
+  },
+  {
+    "id": "GEO-022",
+    "lat": 19.07360913824493,
+    "lng": 72.89412836612247,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-14T20:35:51.412854Z"
+  },
+  {
+    "id": "GEO-023",
+    "lat": 12.950791914889736,
+    "lng": 77.59698583957052,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-23T20:24:19.412857Z"
+  },
+  {
+    "id": "GEO-024",
+    "lat": 28.620693876036277,
+    "lng": 77.21357921217816,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-09T14:15:27.412860Z"
+  },
+  {
+    "id": "GEO-025",
+    "lat": 19.097141395475308,
+    "lng": 72.88698591930681,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-20T06:47:35.412864Z"
+  },
+  {
+    "id": "GEO-026",
+    "lat": 12.946734598735707,
+    "lng": 77.61326958623552,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-23T13:23:04.412867Z"
+  },
+  {
+    "id": "GEO-027",
+    "lat": 28.615510537432243,
+    "lng": 77.2024984193802,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-08T23:46:12.412870Z"
+  },
+  {
+    "id": "GEO-028",
+    "lat": 19.05932394845646,
+    "lng": 72.87621227119185,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-22T05:55:46.412874Z"
+  },
+  {
+    "id": "GEO-029",
+    "lat": 12.967171788185958,
+    "lng": 77.57272473457309,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-05T13:47:48.412877Z"
+  },
+  {
+    "id": "GEO-030",
+    "lat": 28.618837472142943,
+    "lng": 77.21972606344256,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-23T13:39:04.412880Z"
+  },
+  {
+    "id": "GEO-031",
+    "lat": 19.080942208122718,
+    "lng": 72.89600818250595,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-29T14:46:37.412884Z"
+  },
+  {
+    "id": "GEO-032",
+    "lat": 12.985280524606603,
+    "lng": 77.5818294098164,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-21T23:21:26.412887Z"
+  },
+  {
+    "id": "GEO-033",
+    "lat": 28.61008250514895,
+    "lng": 77.20303943461091,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-24T23:30:08.412891Z"
+  },
+  {
+    "id": "GEO-034",
+    "lat": 19.09433644335766,
+    "lng": 72.86435252973034,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-11T09:55:32.412895Z"
+  },
+  {
+    "id": "GEO-035",
+    "lat": 12.974690943467948,
+    "lng": 77.59584323984677,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-15T23:07:39.412898Z"
+  },
+  {
+    "id": "GEO-036",
+    "lat": 28.613467430747757,
+    "lng": 77.2286570480414,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-23T21:11:58.412902Z"
+  },
+  {
+    "id": "GEO-037",
+    "lat": 19.085659756627184,
+    "lng": 72.87931014199403,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-27T01:33:27.412905Z"
+  },
+  {
+    "id": "GEO-038",
+    "lat": 12.978166228516569,
+    "lng": 77.57493627461199,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-25T14:43:19.412908Z"
+  },
+  {
+    "id": "GEO-039",
+    "lat": 28.61755548655625,
+    "lng": 77.22937622375416,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-30T01:32:28.412913Z"
+  },
+  {
+    "id": "GEO-040",
+    "lat": 19.096020530867474,
+    "lng": 72.88805947977119,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-29T13:07:25.412916Z"
+  },
+  {
+    "id": "GEO-041",
+    "lat": 12.971656743004422,
+    "lng": 77.6067396589857,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-06T17:32:50.412919Z"
+  },
+  {
+    "id": "GEO-042",
+    "lat": 28.635698317545888,
+    "lng": 77.19409545217708,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-06-25T07:58:25.412923Z"
+  },
+  {
+    "id": "GEO-043",
+    "lat": 19.09963162993851,
+    "lng": 72.86251476983256,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-21T03:38:02.412926Z"
+  },
+  {
+    "id": "GEO-044",
+    "lat": 12.967480927298963,
+    "lng": 77.56978250542811,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-22T15:42:26.412930Z"
+  },
+  {
+    "id": "GEO-045",
+    "lat": 28.598498296132075,
+    "lng": 77.21137094516628,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-13T20:18:41.412933Z"
+  },
+  {
+    "id": "GEO-046",
+    "lat": 19.097005695748436,
+    "lng": 72.88666435989208,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-01T13:15:48.412937Z"
+  },
+  {
+    "id": "GEO-047",
+    "lat": 12.987429836456812,
+    "lng": 77.60167737046498,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-13T01:09:47.412940Z"
+  },
+  {
+    "id": "GEO-048",
+    "lat": 28.611148215866272,
+    "lng": 77.2112597159952,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-01T17:26:56.412944Z"
+  },
+  {
+    "id": "GEO-049",
+    "lat": 19.084473283668355,
+    "lng": 72.87079133949413,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-05T10:19:33.412948Z"
+  },
+  {
+    "id": "GEO-050",
+    "lat": 12.951447190401229,
+    "lng": 77.57805816771337,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-18T06:37:29.412951Z"
+  },
+  {
+    "id": "GEO-051",
+    "lat": 28.63586008305059,
+    "lng": 77.21597580411935,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-04T04:27:07.412954Z"
+  },
+  {
+    "id": "GEO-052",
+    "lat": 19.060343863358682,
+    "lng": 72.85643404910022,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-10T16:08:57.412958Z"
+  },
+  {
+    "id": "GEO-053",
+    "lat": 12.983102277718391,
+    "lng": 77.57495674800967,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-06-25T19:31:36.412961Z"
+  },
+  {
+    "id": "GEO-054",
+    "lat": 28.62533578110039,
+    "lng": 77.22547490849719,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-14T23:15:35.412965Z"
+  },
+  {
+    "id": "GEO-055",
+    "lat": 19.089373698736992,
+    "lng": 72.87918022969949,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-06-27T09:11:18.412968Z"
+  },
+  {
+    "id": "GEO-056",
+    "lat": 12.977851311770467,
+    "lng": 77.59787282841978,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-18T00:42:58.412972Z"
+  },
+  {
+    "id": "GEO-057",
+    "lat": 28.621249383601384,
+    "lng": 77.20840230079912,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-17T18:33:13.412975Z"
+  },
+  {
+    "id": "GEO-058",
+    "lat": 19.073639500239146,
+    "lng": 72.89838679312395,
+    "incident_type": "fraud_complaint",
+    "ward": "Zone 2",
+    "reported_at": "2026-07-19T01:22:18.412979Z"
+  },
+  {
+    "id": "GEO-059",
+    "lat": 12.99088464105624,
+    "lng": 77.60100431339532,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 3",
+    "reported_at": "2026-07-11T10:31:43.412982Z"
+  },
+  {
+    "id": "GEO-060",
+    "lat": 28.616540969726753,
+    "lng": 77.22463291680413,
+    "incident_type": "counterfeit_seizure",
+    "ward": "Zone 1",
+    "reported_at": "2026-07-07T07:26:04.412985Z"
+  }
+]

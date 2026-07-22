@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fraud Ops Command - Officer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&amp;family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #031427;
+            color: #d3e4fe;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heatmap-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.2; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1c30;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #45464b;
+            border-radius: 2px;
+        }
+        .network-node:hover {
+            stroke: #adc6ff;
+            stroke-width: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001a42",
+                        "inverse-primary": "#5a5e69",
+                        "on-secondary-container": "#e6ecff",
+                        "on-primary-fixed": "#181c25",
+                        "primary-fixed-dim": "#c3c6d3",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#002e6a",
+                        "primary": "#c3c6d3",
+                        "on-primary-fixed-variant": "#434751",
+                        "surface-variant": "#26364a",
+                        "on-surface-variant": "#c6c6cc",
+                        "secondary-container": "#0566d9",
+                        "inverse-surface": "#d3e4fe",
+                        "background": "#031427",
+                        "on-tertiary-container": "#d15c00",
+                        "surface-container-high": "#1b2b3f",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-container-low": "#0b1c30",
+                        "outline-variant": "#45464b",
+                        "primary-fixed": "#dfe2ef",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#000f21",
+                        "tertiary": "#ffb690",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-container": "#7b7e8a",
+                        "surface-dim": "#031427",
+                        "on-surface": "#d3e4fe",
+                        "error": "#ffb4ab",
+                        "outline": "#909096",
+                        "on-error": "#690005",
+                        "on-background": "#d3e4fe",
+                        "surface-tint": "#c3c6d3",
+                        "on-tertiary": "#552100",
+                        "surface-container-highest": "#26364a",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "secondary": "#adc6ff",
+                        "surface-bright": "#2a3a4f",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface": "#031427",
+                        "tertiary-container": "#280c00",
+                        "surface-container": "#102034",
+                        "inverse-on-surface": "#213145",
+                        "primary-container": "#10141d",
+                        "on-primary": "#2c303a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "component-gap-sm": "4px",
+                        "container-padding": "16px",
+                        "unit": "4px",
+                        "component-gap-md": "8px",
+                        "section-margin": "24px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "data-tabular": ["Archivo Narrow"],
+                        "label-caps": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-tabular": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-20 right-0 z-50 h-12 flex items-center justify-between px-4 bg-surface-container-highest border-b border-outline-variant font-data-tabular text-data-tabular">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface">FRAUD OPS COMMAND</h1>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> System Health: Optimal</span>
+<span class="flex items-center gap-1 text-primary"><span class="material-symbols-outlined text-[14px]">lock</span> Network: Encrypted</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="bg-surface-container-lowest border border-outline-variant rounded px-3 py-1 text-xs w-64 focus:outline-none focus:border-secondary" placeholder="Search entity ID..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1 text-sm text-on-surface-variant">search</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined hover:bg-surface-bright p-1 rounded transition-colors" title="Refresh">refresh</button>
+<button class="material-symbols-outlined hover:bg-surface-bright p-1 rounded transition-colors" title="Help">help</button>
+<div class="w-8 h-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a security intelligence officer with a focused expression, set in a dimly lit high-tech environment with soft blue accent lighting. Digital overlays and data streams are subtly reflected in the glass background, emphasizing a high-stakes corporate security atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM166BrnxvvxEiyxT17YKtrpXSBr9jEuoGHOjE3pciuRdyhyQKCaHFoBddZ930V0iRWkR6CZgKV8aq3LbwYhXSNKCdp9rZ067dnqwNxDkyVrXo6ARRud68OhJBdmhvLYZSl_xidJJ7h6YdwJSLdc1yOqkqg89rgqiKqLV4rQFmPEQLCklAE6rArsDD5xoqhDMdPGWn7vPrrDV3ccN7SrAFkuvDmNr0L0ugVtDP_g_2teqE7R9M2wiqTR7BOLEf_z3T-B52pvwj9_J8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-20 flex flex-col items-center py-4 gap-4 bg-surface-container-low border-r border-outline-variant z-[60]">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-6">CMD</div>
+<div class="flex flex-col gap-2 w-full px-2">
+<!-- Shield (Inactive) -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-label-caps text-label-caps mt-1">Shield</span>
+</button>
+<!-- Nexus (Active State Logic: Part of current view) -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-secondary-container text-on-secondary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-caps text-label-caps mt-1">Nexus</span>
+</button>
+<!-- Atlas (Active State Logic: Primary dashboard component) -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps mt-1">Atlas</span>
+</button>
+<!-- Alerts -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-caps text-label-caps mt-1">Alerts</span>
+<span class="absolute top-2 right-4 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-2 w-full px-2">
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps mt-1">Logout</span>
+</button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="ml-20 mt-12 flex h-[calc(100vh-48px)] p-3 gap-3">
+<!-- Left Column: Atlas & Nexus -->
+<div class="flex-1 flex flex-col gap-3 overflow-hidden">
+<!-- 1) Atlas Map Zone (Top) -->
+<section class="flex-[1.2] bg-surface-container rounded-lg border border-outline-variant relative overflow-hidden group">
+<div class="absolute top-3 left-3 z-10 flex flex-col gap-2">
+<div class="bg-surface-container-highest/90 backdrop-blur-sm border border-outline-variant p-2 rounded flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">GEOSPATIAL INTEL</span>
+<h2 class="font-headline-md text-headline-md">Global Heatmap</h2>
+</div>
+<div class="flex gap-1">
+<span class="bg-error/20 border border-error/50 px-2 py-0.5 rounded text-[10px] font-bold text-error flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> HIGH RISK
+                        </span>
+<span class="bg-surface-container-highest/80 px-2 py-0.5 rounded text-[10px] font-bold text-on-surface-variant">SAT: ACTIVE</span>
+</div>
+</div>
+<!-- Animated Map Simulation -->
+<div class="absolute inset-0 w-full h-full opacity-60">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6y9S_XuH2Jg_1b-xQcUr211mORxb9Bk6VnyhTQ1YI9iW1kc_NJHPvj5QOm2MAly4sa6wiVoE3sb6HIo87KgNpv09nJC9L86S0LxuM87vkxOCxSBak9KXwM0qJAPQFENZh9STREdDCCsyXDMbAAWLQonT9VKBYt4Y077nd_9hcVPSLcKLnaz5CbyWKM4XLdMaRlxxuc_ZKoFTvbx6VpuacqCH5IN4evQXxp3G80XugDkWdID5_CggnDuAPAQjqPXE2LvPXyOdedftm"/>
+<!-- SVG Overlays for Heatmap -->
+<svg class="absolute inset-0 w-full h-full">
+<circle class="heatmap-pulse opacity-40" cx="45%" cy="40%" fill="#ffb4ab" r="8"></circle>
+<circle cx="45%" cy="40%" fill="#ffb4ab" r="3"></circle>
+<circle class="heatmap-pulse opacity-40" cx="55%" cy="65%" fill="#ffb4ab" r="12" style="animation-delay: 0.5s;"></circle>
+<circle cx="55%" cy="65%" fill="#ffb4ab" r="4"></circle>
+<circle class="heatmap-pulse opacity-40" cx="25%" cy="30%" fill="#ffb4ab" r="6" style="animation-delay: 1.2s;"></circle>
+<circle cx="25%" cy="30%" fill="#ffb4ab" r="2"></circle>
+<!-- Flow lines simulation -->
+<path class="opacity-30" d="M 250 150 Q 400 300 550 450" fill="none" stroke="#0566d9" stroke-dasharray="4 2" stroke-width="1">
+<animate attributename="stroke-dashoffset" dur="2s" from="20" repeatcount="indefinite" to="0"></animate>
+</path>
+</svg>
+</div>
+<div class="absolute bottom-3 right-3 flex flex-col gap-1 items-end">
+<div class="flex gap-2">
+<button class="bg-surface-container-highest border border-outline-variant w-8 h-8 flex items-center justify-center rounded hover:bg-surface-bright">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+<button class="bg-surface-container-highest border border-outline-variant w-8 h-8 flex items-center justify-center rounded hover:bg-surface-bright">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2) Nexus Graph Zone (Bottom) -->
+<section class="flex-1 bg-surface-container rounded-lg border border-outline-variant relative overflow-hidden">
+<header class="p-3 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">hub</span>
+<h2 class="font-headline-md text-headline-md">Entity Nexus Graph</h2>
+</div>
+<div class="flex gap-3 text-[11px] font-label-caps text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> NODE: ACCT</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> NODE: IP</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> RISK: HIGH</span>
+</div>
+</header>
+<div class="relative w-full h-full bg-[#030912] flex items-center justify-center">
+<!-- Network Graph Placeholder via SVG -->
+<svg class="w-full h-full" viewbox="0 0 800 400">
+<!-- Links -->
+<line stroke="#334155" stroke-width="2" x1="400" x2="300" y1="200" y2="100"></line>
+<line stroke="#334155" stroke-width="2" x1="400" x2="500" y1="200" y2="100"></line>
+<line stroke="#334155" stroke-width="2" x1="400" x2="400" y1="200" y2="320"></line>
+<line stroke="#334155" stroke-width="1" x1="300" x2="200" y1="100" y2="150"></line>
+<line stroke="#334155" stroke-width="1" x1="500" x2="600" y1="100" y2="150"></line>
+<!-- Central Node -->
+<circle class="network-node cursor-pointer" cx="400" cy="200" fill="#adc6ff" r="10"></circle>
+<text class="font-data-tabular text-[10px]" fill="#d3e4fe" x="415" y="205">TARGET_01</text>
+<!-- Tier 1 Nodes -->
+<circle class="network-node cursor-pointer" cx="300" cy="100" fill="#ffb690" r="7"></circle>
+<circle class="network-node cursor-pointer" cx="500" cy="100" fill="#ffb690" r="7"></circle>
+<circle class="network-node cursor-pointer" cx="400" cy="320" fill="#ffb4ab" r="8"></circle>
+<!-- Random minor nodes -->
+<circle class="network-node cursor-pointer" cx="200" cy="150" fill="#69707d" r="4"></circle>
+<circle class="network-node cursor-pointer" cx="600" cy="150" fill="#69707d" r="4"></circle>
+</svg>
+<!-- Graph Info Overlay -->
+<div class="absolute bottom-4 left-4 bg-surface-container-highest/80 p-2 border border-outline-variant rounded flex flex-col gap-1 text-[11px]">
+<span class="text-on-surface-variant">NODES DETECTED: 1,248</span>
+<span class="text-on-surface-variant">CLUSTERS: 12</span>
+<span class="text-error font-bold">CROSS-DEVICE ANOMALIES: 4</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Alerts Feed -->
+<aside class="w-80 bg-surface-container rounded-lg border border-outline-variant flex flex-col overflow-hidden">
+<header class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error">warning</span>
+<h2 class="font-headline-md text-headline-md">Alerts Feed</h2>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-caps text-[10px]">14 NEW</span>
+</header>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-2">
+<!-- Alert Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded hover:border-secondary transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CASE ID: FX-9012</span>
+<span class="font-data-tabular text-sm font-bold text-on-surface">Multiple Auth Failures</span>
+</div>
+<div class="bg-error/10 text-error px-2 py-1 rounded border border-error/20 flex flex-col items-center">
+<span class="text-[14px] font-bold leading-none">98%</span>
+<span class="text-[8px] font-bold">RISK</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-on-surface-variant mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> NYC, US</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 2m ago</span>
+</div>
+<button class="w-full py-1.5 bg-secondary-container text-on-secondary-container font-label-caps text-label-caps rounded-lg hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        REVIEW CASE <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Alert Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded hover:border-secondary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CASE ID: FX-8842</span>
+<span class="font-data-tabular text-sm font-bold text-on-surface">Velocity Threshold Trip</span>
+</div>
+<div class="bg-tertiary/10 text-tertiary px-2 py-1 rounded border border-tertiary/20 flex flex-col items-center">
+<span class="text-[14px] font-bold leading-none">82%</span>
+<span class="text-[8px] font-bold">RISK</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-on-surface-variant mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> BER, DE</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 14m ago</span>
+</div>
+<button class="w-full py-1.5 border border-outline-variant text-on-surface-variant font-label-caps text-label-caps rounded-lg hover:bg-surface-variant transition-all">
+                        REVIEW CASE
+                    </button>
+</div>
+<!-- Alert Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded hover:border-secondary transition-all opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CASE ID: FX-8700</span>
+<span class="font-data-tabular text-sm font-bold text-on-surface">IP Reputation Spike</span>
+</div>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded border border-secondary/20 flex flex-col items-center">
+<span class="text-[14px] font-bold leading-none">64%</span>
+<span class="text-[8px] font-bold">RISK</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-on-surface-variant mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> HK, CN</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 1h ago</span>
+</div>
+<button class="w-full py-1.5 border border-outline-variant text-on-surface-variant font-label-caps text-label-caps rounded-lg hover:bg-surface-variant transition-all">
+                        REVIEW CASE
+                    </button>
+</div>
+<!-- Alert Card 4 (Live Feed Placeholder) -->
+<div class="bg-surface-container-lowest/50 border border-dashed border-outline-variant p-3 rounded text-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">WAITING FOR NEW TELEMETRY...</span>
+</div>
+</div>
+<footer class="p-3 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<span class="text-[10px] font-data-tabular text-on-surface-variant">LAST UPDATE: 14:22:01 UTC</span>
+<div class="flex gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" style="animation-delay: 0.2s;"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" style="animation-delay: 0.4s;"></div>
+</div>
+</footer>
+</aside>
+</main>
+<!-- Floating UI: Command Controls -->
+<div class="fixed bottom-6 right-86 z-50 flex gap-3">
+<button class="bg-error text-on-error px-4 py-2 rounded shadow-xl font-headline-md text-sm flex items-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">gavel</span> EMERGENCY LOCKDOWN
+        </button>
+</div>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Subtle hover sound or visual glitch could go here
+            });
+        });
+
+        // Simulating Live Feed updates
+        setInterval(() => {
+            const timeSpan = document.querySelector('footer span');
+            if(timeSpan) {
+                const now = new Date();
+                timeSpan.innerText = `LAST UPDATE: ${now.getUTCHours().toString().padStart(2, '0')}:${now.getUTCMinutes().toString().padStart(2, '0')}:${now.getUTCSeconds().toString().padStart(2, '0')} UTC`;
+            }
+        }, 1000);
+    </script>
+</body></html>

@@ -1,0 +1,602 @@
+[
+  {
+    "source": "CMP-001",
+    "target": "PH-7882",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-001",
+    "target": "AC-2416",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-001",
+    "target": "DV-9171",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-002",
+    "target": "PH-6309",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-002",
+    "target": "AC-8694",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-002",
+    "target": "DV-2719",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-003",
+    "target": "PH-6926",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-003",
+    "target": "AC-9042",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-003",
+    "target": "DV-2605",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-004",
+    "target": "PH-7882",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-004",
+    "target": "AC-2416",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-004",
+    "target": "DV-9171",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-005",
+    "target": "PH-6309",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-005",
+    "target": "AC-8694",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-005",
+    "target": "DV-2719",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-006",
+    "target": "PH-6926",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-006",
+    "target": "AC-9042",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-006",
+    "target": "DV-2605",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-007",
+    "target": "PH-7882",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-007",
+    "target": "AC-2416",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-007",
+    "target": "DV-9171",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-008",
+    "target": "PH-6309",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-008",
+    "target": "AC-8694",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-008",
+    "target": "DV-2719",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-009",
+    "target": "PH-6926",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-009",
+    "target": "AC-9042",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-009",
+    "target": "DV-2605",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-010",
+    "target": "PH-7882",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-010",
+    "target": "AC-2416",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-010",
+    "target": "DV-9171",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-011",
+    "target": "PH-6309",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-011",
+    "target": "AC-8694",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-011",
+    "target": "DV-2719",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-012",
+    "target": "PH-6926",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-012",
+    "target": "AC-9042",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-012",
+    "target": "DV-2605",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-013",
+    "target": "PH-1871",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-013",
+    "target": "AC-5458",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-013",
+    "target": "DV-1751",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-014",
+    "target": "PH-8286",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-014",
+    "target": "AC-1665",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-014",
+    "target": "DV-5935",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-015",
+    "target": "PH-8286",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-015",
+    "target": "AC-4642",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-015",
+    "target": "DV-3038",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-016",
+    "target": "PH-1331",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-016",
+    "target": "AC-6403",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-016",
+    "target": "DV-2393",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-017",
+    "target": "PH-1871",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-017",
+    "target": "AC-6712",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-017",
+    "target": "DV-6218",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-018",
+    "target": "PH-1479",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-018",
+    "target": "AC-1665",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-018",
+    "target": "DV-3038",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-019",
+    "target": "PH-1770",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-019",
+    "target": "AC-9749",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-019",
+    "target": "DV-9884",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-020",
+    "target": "PH-8446",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-020",
+    "target": "AC-6424",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-020",
+    "target": "DV-6197",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-021",
+    "target": "PH-2476",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-021",
+    "target": "AC-7607",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-021",
+    "target": "DV-1751",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-022",
+    "target": "PH-4215",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-022",
+    "target": "AC-8995",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-022",
+    "target": "DV-1910",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-023",
+    "target": "PH-1479",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-023",
+    "target": "AC-6463",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-023",
+    "target": "DV-2344",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-024",
+    "target": "PH-2375",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-024",
+    "target": "AC-2532",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-024",
+    "target": "DV-5935",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-025",
+    "target": "PH-3323",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-025",
+    "target": "AC-4642",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-025",
+    "target": "DV-3038",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-026",
+    "target": "PH-1871",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-026",
+    "target": "AC-6814",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-026",
+    "target": "DV-2950",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-027",
+    "target": "PH-4861",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-027",
+    "target": "AC-6403",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-027",
+    "target": "DV-6218",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-028",
+    "target": "PH-7304",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-028",
+    "target": "AC-8995",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-028",
+    "target": "DV-6197",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-029",
+    "target": "PH-7658",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-029",
+    "target": "AC-3279",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-029",
+    "target": "DV-2215",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-030",
+    "target": "PH-3331",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-030",
+    "target": "AC-4455",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-030",
+    "target": "DV-1910",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-031",
+    "target": "PH-6256",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-031",
+    "target": "AC-5166",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-031",
+    "target": "DV-3682",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-032",
+    "target": "PH-8446",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-032",
+    "target": "AC-6463",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-032",
+    "target": "DV-3038",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-033",
+    "target": "PH-1479",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-033",
+    "target": "AC-9749",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-033",
+    "target": "DV-6667",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-034",
+    "target": "PH-3331",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-034",
+    "target": "AC-7575",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-034",
+    "target": "DV-6603",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-035",
+    "target": "PH-1331",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-035",
+    "target": "AC-8995",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-035",
+    "target": "DV-6197",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-036",
+    "target": "PH-7304",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-036",
+    "target": "AC-7138",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-036",
+    "target": "DV-9912",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-037",
+    "target": "PH-2995",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-037",
+    "target": "AC-1665",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-037",
+    "target": "DV-9787",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-038",
+    "target": "PH-7304",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-038",
+    "target": "AC-1127",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-038",
+    "target": "DV-5373",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-039",
+    "target": "PH-2995",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-039",
+    "target": "AC-8825",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-039",
+    "target": "DV-2915",
+    "relationship": "uses_device"
+  },
+  {
+    "source": "CMP-040",
+    "target": "PH-4215",
+    "relationship": "uses_phone"
+  },
+  {
+    "source": "CMP-040",
+    "target": "AC-3279",
+    "relationship": "transfers_to_account"
+  },
+  {
+    "source": "CMP-040",
+    "target": "DV-1751",
+    "relationship": "uses_device"
+  }
+]

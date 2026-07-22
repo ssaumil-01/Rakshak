@@ -1,0 +1,23 @@
+[
+  {
+    "denomination": "500",
+    "expected_features": [
+      {
+        "feature": "watermark",
+        "description": "Mahatma Gandhi portrait watermark visible when held to light"
+      },
+      {
+        "feature": "security_thread",
+        "description": "Windowed thread that shifts green to blue"
+      },
+      {
+        "feature": "latent_image",
+        "description": "Denomination numeral visible at an angle"
+      },
+      {
+        "feature": "micro_lettering",
+        "description": "Tiny RBI text near portrait"
+      }
+    ]
+  }
+]

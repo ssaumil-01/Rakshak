@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShieldGuard - Officer Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#c3c6d3",
+                        "tertiary-fixed": "#ffdbca",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#0b1c30",
+                        "on-surface": "#d3e4fe",
+                        "surface": "#031427",
+                        "on-surface-variant": "#c6c6cc",
+                        "inverse-primary": "#5a5e69",
+                        "error-container": "#93000a",
+                        "background": "#031427",
+                        "on-primary": "#2c303a",
+                        "primary-container": "#10141d",
+                        "outline-variant": "#45464b",
+                        "surface-variant": "#26364a",
+                        "surface-container-highest": "#26364a",
+                        "on-primary-container": "#7b7e8a",
+                        "surface-container": "#102034",
+                        "outline": "#909096",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "on-secondary": "#002e6a",
+                        "on-secondary-fixed": "#001a42",
+                        "primary": "#c3c6d3",
+                        "on-background": "#d3e4fe",
+                        "tertiary-container": "#280c00",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffb690",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "secondary-container": "#0566d9",
+                        "inverse-surface": "#d3e4fe",
+                        "on-tertiary-container": "#d15c00",
+                        "on-error": "#690005",
+                        "primary-fixed": "#dfe2ef",
+                        "primary-fixed-dim": "#c3c6d3",
+                        "surface-container-high": "#1b2b3f",
+                        "on-secondary-container": "#e6ecff",
+                        "surface-dim": "#031427",
+                        "surface-container-lowest": "#000f21",
+                        "surface-bright": "#2a3a4f",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary-fixed": "#181c25",
+                        "on-primary-fixed-variant": "#434751",
+                        "secondary": "#adc6ff",
+                        "inverse-on-surface": "#213145",
+                        "on-tertiary": "#552100",
+                        "on-secondary-fixed-variant": "#004395"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "container-padding": "16px",
+                        "component-gap-sm": "4px",
+                        "component-gap-md": "8px",
+                        "section-margin": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Archivo Narrow"],
+                        "data-tabular": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "data-tabular": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #031427;
+            color: #d3e4fe;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0b1c30; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #45464b; border-radius: 2px; }
+
+        .verdict-border-security { border-left: 4px solid #ffb4ab; }
+        .verdict-border-profile { border-left: 4px solid #c3c6d3; }
+        .verdict-border-notif { border-left: 4px solid #adc6ff; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+<!-- SideNavBar (Rail Style from Components) -->
+<nav class="fixed left-0 top-0 h-full w-20 flex flex-col items-center py-4 gap-4 bg-surface-container-low border-r border-outline-variant z-[60]">
+<div class="font-headline-md text-headline-md font-bold text-primary mb-6">CMD</div>
+<div class="flex flex-col gap-2 w-full px-2">
+<!-- Shield -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-label-caps text-label-caps mt-1">Shield</span>
+</button>
+<!-- Nexus -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-caps text-label-caps mt-1">Nexus</span>
+</button>
+<!-- Atlas -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps mt-1">Atlas</span>
+</button>
+<!-- Alerts -->
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors group relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-caps text-label-caps mt-1">Alerts</span>
+<span class="absolute top-2 right-4 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-2 w-full px-2">
+<button class="flex flex-col items-center justify-center p-2 rounded-lg bg-secondary-container text-on-secondary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps mt-1">Settings</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps mt-1">Logout</span>
+</button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-20 right-0 z-50 h-12 flex items-center justify-between px-4 bg-surface-container-highest border-b border-outline-variant font-data-tabular text-data-tabular">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface">SHIELDGUARD OPS</h1>
+<nav class="flex items-center gap-6 h-full">
+<a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-bright transition-colors cursor-pointer" href="#profile">Profile</a>
+<a class="text-on-surface-variant h-full flex items-center px-2 hover:bg-surface-bright transition-colors cursor-pointer" href="#security">Security</a>
+<a class="text-on-surface-variant h-full flex items-center px-2 hover:bg-surface-bright transition-colors cursor-pointer" href="#notifications">Notifications</a>
+<a class="text-on-surface-variant h-full flex items-center px-2 hover:bg-surface-bright transition-colors cursor-pointer" href="#preferences">App Preferences</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined hover:bg-surface-bright p-1 rounded transition-colors" title="Refresh">refresh</button>
+<button class="material-symbols-outlined hover:bg-surface-bright p-1 rounded transition-colors" title="Help">help</button>
+<div class="w-8 h-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="Officer Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBSaqQaZ-OxjSkhfsM5VfVpbgbSYvQ3N4G9-qA2lQNxYr_nQkWA01aoecVLl2E63_-Ke5EnAu5gNM4zRU-_9o2H6gYmxyqs9tgqSSHRvQrkfUwHgR_sf6i8gBppqqZWVa85o-FDD-UEz_mXnGjpUoJmLYHTQTs5-int9d0-TNyZDHUk9OIhbfvapxGJQ-TwqKKN1sSSLwL-O7otY2Ivgsj83t9ylSw46gETIDi1jrzhgspMJaELYXLvjIUUhHJWU7SbOH5_NY_Wp7Q"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-20 mt-12 flex-1 overflow-y-auto custom-scrollbar p-gutter lg:p-container-padding bg-background">
+<div class="max-w-[800px] mx-auto py-8 space-y-section-margin">
+<!-- Profile Section -->
+<section class="scroll-mt-24" id="profile">
+<div class="flex items-center gap-component-gap-md mb-gutter">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<h3 class="font-headline-lg text-headline-lg text-primary">Officer Profile</h3>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-gutter rounded-xl verdict-border-profile shadow-sm">
+<div class="flex flex-col md:flex-row gap-gutter items-start md:items-center">
+<div class="relative group cursor-pointer">
+<div class="w-24 h-24 rounded-lg overflow-hidden border border-outline-variant shadow-md">
+<img alt="Officer Headshot" class="w-full h-full object-cover group-hover:opacity-80 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKFtcs25QJFfPwl-TGPZ8WQ_mMGzkvgv--7GIuWC3666DIhU4ZPQj7_3T_eNJpE4jDfDb1yTycWZMa1yjnO-_fcEjOF4ZbZZxH8KXLxIKPi-4Mj8iCHjfWDr-bDl9WpBo_AbznACUXUA5KLBxOVkSt02gch7XcUAO6SXqj2fOvsZ_M0zk-Kg7hNMQGazKasdqoBsAt4P30PYkkNVILZ8_xc8S0ezi6tc-NtS8M7P3I5H8md9WURmjMVQA_SBD77MgXaMB408fsJEqn"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-on-primary p-1 rounded-sm shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</div>
+</div>
+<div class="flex-1 space-y-gutter w-full">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant p-2 focus:border-primary outline-none font-body-md text-on-surface transition-all" type="text" value="Arthur Morgan"/>
+</div>
+<div class="space-y-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant">EMAIL ADDRESS</label>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant p-2 focus:border-primary outline-none font-body-md text-on-surface transition-all" type="email" value="arthur.m@shieldguard.com"/>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-gutter py-2 rounded-lg font-label-caps text-label-caps hover:brightness-110 transition-all">UPDATE PROFILE</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Section -->
+<section class="scroll-mt-24" id="security">
+<div class="flex items-center gap-component-gap-md mb-gutter">
+<span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+<h3 class="font-headline-lg text-headline-lg text-primary">Security Protocol</h3>
+</div>
+<div class="grid grid-cols-1 gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant p-gutter rounded-xl verdict-border-security shadow-sm flex justify-between items-center">
+<div class="flex gap-gutter items-center">
+<div class="bg-error-container p-2 rounded">
+<span class="material-symbols-outlined text-error" data-icon="lock_open">lock_open</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface">TWO-FACTOR AUTHENTICATION</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enhanced multi-factor layer for secure terminal access.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-gutter rounded-xl shadow-sm space-y-gutter">
+<p class="font-label-caps text-label-caps text-on-surface">CHANGE PASSCODE</p>
+<div class="space-y-component-gap-md">
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant p-2 focus:border-primary outline-none font-body-md text-on-surface" placeholder="Current Password" type="password"/>
+<input class="w-full bg-surface-container-lowest border-b border-outline-variant p-2 focus:border-primary outline-none font-body-md text-on-surface" placeholder="New Password" type="password"/>
+<div class="flex justify-end pt-component-gap-md">
+<button class="border border-primary text-primary px-gutter py-2 rounded-lg font-label-caps text-label-caps hover:bg-primary/10 transition-colors">UPDATE ACCESS KEY</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Notifications Section -->
+<section class="scroll-mt-24" id="notifications">
+<div class="flex items-center gap-component-gap-md mb-gutter">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<h3 class="font-headline-lg text-headline-lg text-primary">Intelligence Alerts</h3>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl verdict-border-notif shadow-sm overflow-hidden">
+<div class="divide-y divide-outline-variant">
+<div class="p-gutter flex justify-between items-center hover:bg-surface-container transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface">EMAIL LOGS</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive automated security reports and login telemetry.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-gutter flex justify-between items-center hover:bg-surface-container transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface">REAL-TIME PUSH</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Instant terminal alerts for suspicious network activity.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- App Preferences Section -->
+<section class="scroll-mt-24" id="preferences">
+<div class="flex items-center gap-component-gap-md mb-gutter">
+<span class="material-symbols-outlined text-primary" data-icon="settings_suggest">settings_suggest</span>
+<h3 class="font-headline-lg text-headline-lg text-primary">Command Interface</h3>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-gutter rounded-xl shadow-sm space-y-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="space-y-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant">TERMINAL LANGUAGE</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant p-2 rounded focus:border-primary outline-none font-body-md text-on-surface appearance-none cursor-pointer">
+<option>English (US)</option>
+<option>Spanish (Global)</option>
+<option>French (HQ)</option>
+</select>
+</div>
+<div class="space-y-unit">
+<label class="font-label-caps text-label-caps text-on-surface-variant">THEME MODE</label>
+<div class="flex gap-component-gap-md">
+<button class="flex-1 flex items-center justify-center gap-unit p-2 bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant hover:border-primary transition-all">
+<span class="material-symbols-outlined text-sm">light_mode</span>
+<span class="font-label-caps">LIGHT</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-unit p-2 bg-primary text-on-primary rounded border border-primary transition-all">
+<span class="material-symbols-outlined text-sm">dark_mode</span>
+<span class="font-label-caps">INSTITUTIONAL</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Management -->
+<div class="pt-gutter border-t border-outline-variant flex flex-col md:flex-row justify-between items-start md:items-center gap-gutter">
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface">DATA ARCHIVAL</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Export operation logs or purge terminal data.</p>
+</div>
+<div class="flex gap-component-gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none px-gutter py-2 rounded font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant transition-colors border border-outline-variant">EXPORT LOGS</button>
+<button class="flex-1 md:flex-none px-gutter py-2 rounded font-label-caps text-label-caps text-error hover:bg-error-container/20 transition-colors border border-error/50">PURGE TERMINAL</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Status Indicator -->
+<div class="fixed bottom-gutter right-gutter bg-surface-container-highest border border-outline-variant shadow-xl rounded-full px-4 py-2 flex items-center gap-2 pointer-events-none z-50">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-label-caps text-[10px] text-on-surface uppercase tracking-widest">Shield active &amp; monitoring</span>
+</div>
+<script>
+        // Smooth scroll and scroll spy logic
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('header nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-on-surface-variant');
+                    link.classList.add('text-primary', 'border-b-2', 'border-primary');
+                }
+            });
+        });
+
+        // Simulating focus interactions
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('brightness-110');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('brightness-110');
+            });
+        });
+    </script>
+</body></html>
